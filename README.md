@@ -8,7 +8,8 @@ Free and open source. No exporter account, subscription or paid formats.<br>
 
 <p align="center">
   <a href="https://github.com/dgkhoi6272-crypto/clean-ai-exporter/archive/refs/heads/main.zip"><strong>Download ZIP · 下载插件</strong></a>　·　
-  <a href="README.zh-CN.md">中文使用说明</a>　·　
+  <a href="GUIDE.md">图解上手</a>　·　
+  <a href="README.zh-CN.md">中文详细说明</a>　·　
   <a href="#install-in-chrome">Install</a>　·　
   <a href="https://github.com/dgkhoi6272-crypto/clean-ai-exporter/issues">Report a problem</a>
 </p>
@@ -28,7 +29,11 @@ Sometimes you only want two answers and a table from the middle of a long chat. 
 2. Open `chrome://extensions`, turn on **Developer mode** and click **Load unpacked**. Select the folder that directly contains `manifest.json`.
 3. Refresh any open chat tabs. Pin **净导出** in Chrome, open a conversation and click the extension.
 
-The interface is in Simplified Chinese. To try it without opening a private conversation, choose **更多 → 离线演示** (More → Offline demo). The screenshots use sample messages.
+The interface is in Simplified Chinese. Choose **更多 → 使用手册** (More → User guide) for an offline, step-by-step walkthrough with pause, slow playback and zoom.
+
+**交给另一个 AI 继续做**　点「更多 → 使用手册 → 交给 AI」，选几条消息导出，复制交接指令。也可以在解压目录直接打开 `manual/index.html`。
+
+ To try it without opening a private conversation, choose **更多 → 离线演示** (More → Offline demo). The screenshots use sample messages.
 
 **中文安装**　解压后打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」或「加载未打包的扩展程序」，选中直接含有 `manifest.json` 的目录。刷新已打开的对话页，点击工具栏上的「净导出」即可。请保留解压目录。
 

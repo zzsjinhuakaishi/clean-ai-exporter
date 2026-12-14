@@ -1,6 +1,6 @@
 # 净导出 · AI 对话 v0.5.0
 
-[English](README.md) · [下载 ZIP](https://github.com/dgkhoi6272-crypto/clean-ai-exporter/archive/refs/heads/main.zip) · [安装步骤](#1-首次安装和另装新版) · [反馈问题](https://github.com/dgkhoi6272-crypto/clean-ai-exporter/issues)
+[English](README.md) · [图解上手](GUIDE.md) · [下载 ZIP](https://github.com/dgkhoi6272-crypto/clean-ai-exporter/archive/refs/heads/main.zip) · [安装步骤](#1-首次安装和另装新版) · [反馈问题](https://github.com/dgkhoi6272-crypto/clean-ai-exporter/issues)
 
 **把 ChatGPT、Claude、Gemini、DeepSeek 等 17 个 AI 平台的网页对话，免费导出为 PDF、Word 或 Markdown。插件无需注册、无需会员，所有导出格式都开放。**
 
@@ -14,6 +14,8 @@
 截图使用模拟对话。各 AI 网站仍按原有登录和访问条件提供内容，插件只读取当前账号可访问的对话。首次体验可点 **更多 → 离线演示**，用内置样例试导出。
 
 Chrome 完整扩展，解压即可加载。已安装用户按 `00_先看这里.txt` 原目录升级即可保留原实例。支持的 17 个平台和权限范围沿用 v0.4.4。
+
+**交互手册**　点「更多 → 使用手册」，也可以直接打开解压目录里的 `manual/index.html`。每节可以逐步点按、播放、慢放和放大。想让另一个 AI 接手，直接看「交给 AI」。
 
 ## 每天怎么用
 

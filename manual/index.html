@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src 'none'; frame-src 'none'">
+<title>净导出 · 使用手册</title>
+<link href="guide.css" rel="stylesheet">
+<script src="coords.js" defer></script><script src="guide.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10604f"/><path fill="none" d="M16 11H8v13h16v-8m-9 2L25 8m-7 0h7v7" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>净导出</a><span>使用手册</span><div class="spacer"></div><a href="#ai" class="aiTop">交给 AI</a><a class="dl" href="https://github.com/dgkhoi6272-crypto/clean-ai-exporter/archive/refs/heads/main.zip">下载插件 ↓</a></div></header>
+<main class="wrap">
+<nav aria-label="使用手册目录"><div class="navtitle">目录</div><div id="nav"></div></nav>
+<article>
+<label class="jump">换一节<select id="choose"></select></label>
+<div id="eyebrow"></div>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<section id="tutorial">
+<div class="player">
+<div class="stage" id="stage" aria-hidden="true">
+<div class="mat" id="mat"><img id="screen" alt=""><div id="ring"></div><div id="pointer"><svg viewBox="0 0 24 27"><path d="M3 2 4 23l6-6 5 9 5-3-5-8h8z" fill="#142f29" stroke="white" stroke-width="1.7" stroke-linejoin="round"/></svg></div></div>
+</div>
+<div class="controls"><button id="play">播放</button><div id="track"></div><span id="counter"></span><button id="slow" aria-pressed="false">慢放</button><button id="zoom" title="放大当前步骤">放大</button></div>
+</div>
+<div id="steps"></div>
+</section>
+<div id="extra"></div>
+<aside id="tip"></aside>
+<footer><button id="prev"></button><button id="next"></button></footer>
+</article>
+</main>
+<dialog id="big"><form method="dialog"><button>收起 ×</button></form><div id="large"><img id="largeScreen" alt="当前步骤放大图"><div id="largeRing"></div></div></dialog>
+</body></html>

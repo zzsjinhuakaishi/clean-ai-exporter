@@ -12,7 +12,7 @@
     $('ready-actions').hidden=!ready&&!resolving;
     $('retry-wrap').hidden=ready||resolving||!$('open-normal').hidden;
     $('cancel-read').hidden=!busy;
-    $('open-demo').disabled=$('open-tests').disabled=busy;
+    $('open-guide').disabled=$('open-demo').disabled=$('open-tests').disabled=busy;
     $('copy-diagnostic').disabled=busy;
     $('cancel-read').disabled=leaving;
     const problem=$('status').classList.contains('error');
@@ -129,6 +129,7 @@
   $('open-preview').addEventListener('click',()=>openTask('preview.html'));
   $('cancel-read').addEventListener('click',async()=>{leaving=true;controls();status('正在取消…');try{await A.UI.send(tab.id,'CANCEL',{jobId});}catch{}});
   $('copy-diagnostic').addEventListener('click',async()=>{$('more-actions').open=false;$('status').classList.remove('error');await A.UI.copy(JSON.stringify(diagnostic||local.snapshot(),null,2),$('status'));});
+  $('open-guide').addEventListener('click',()=>chrome.tabs.create({url:chrome.runtime.getURL('manual/index.html')}));
   $('open-demo').addEventListener('click',()=>chrome.tabs.create({url:chrome.runtime.getURL('preview.html?demo=1')}));
   $('open-tests').addEventListener('click',()=>chrome.tabs.create({url:chrome.runtime.getURL('tests/offline.html')}));
   $('open-settings').addEventListener('click',()=>chrome.runtime.openOptionsPage());
