@@ -1,0 +1,43 @@
+/* 可选开发者测试：node tests/notion-tests.mjs。所有 HTTP 响应均为原创模拟，不联网。 */
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {webcrypto} from 'node:crypto';
+if(!globalThis.crypto)globalThis.crypto=webcrypto;
+const root=new URL('../',import.meta.url);for(const file of ['lib/core.js','lib/markdown.js','lib/document-nodes.js'])vm.runInThisContext(fs.readFileSync(new URL(file,root),'utf8'),{filename:file});
+const A=globalThis.CleanAI,results=[];let stores,permission,calls,handler;
+const target='11111111-2222-3333-4444-555555555555',created='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',source='12345678-1234-1234-1234-123456789012';
+const token='ntn_OFFLINE_FIXTURE_NOT_REAL_SECRET';
+const area=name=>({async get(key){return {[key]:stores[name][key]};},async set(obj){Object.assign(stores[name],obj);},async remove(key){delete stores[name][key];},async setAccessLevel(value){assert.equal(value.accessLevel,'TRUSTED_CONTEXTS');}});
+globalThis.chrome={storage:{local:area('local'),session:area('session')},permissions:{async contains(){return permission;},async remove(){permission=false;return true;}}};
+globalThis.fetch=async(url,options)=>{calls.push({url,options});return handler(url,options);};
+const {getConfig,saveConfig,disable}=await import('../sync/config.mjs');const {createClient}=await import('../sync/notion-api.mjs');
+const json=(object,status=200,headers={})=>new Response(JSON.stringify(object),{status,headers:{'content-type':'application/json',...headers}});
+const conversation={platform:'合成样例',title:'中文存档',url:'https://chatgpt.com/c/fixture',exportedAt:'2026-09-23T00:00:00Z',messages:[{role:'user',blocks:[{type:'text',text:'问题'}]},{role:'assistant',blocks:[{type:'text',text:'回答'}]}]};
+function reset(extra={}){stores={local:{notionConfig:{enabled:true,targetType:'page',targetId:target,dataSourceId:'',rememberToken:false,...extra}},session:{notionToken:token}};permission=true;calls=[];handler=(url,opt)=>{
+  if(opt.method==='GET'&&url.endsWith('/v1/pages/'+target))return json({object:'page',id:target});
+  if(opt.method==='GET'&&url.endsWith('/v1/databases/'+target))return json({object:'database',id:target,data_sources:[{id:source}]});
+  if(opt.method==='GET'&&url.endsWith('/v1/data_sources/'+source))return json({object:'data_source',id:source,properties:{'我的中文标题':{type:'title',id:'title-custom'}}});
+  if(opt.method==='POST')return json({object:'page',id:created});
+  if(opt.method==='PATCH')return json({object:'list',results:JSON.parse(opt.body).children.map((_,i)=>({object:'block',id:String(i)}))});
+  throw Error('UNEXPECTED URL (fixture)');
+};}
+async function test(name,fn){reset();try{await fn();results.push({name,ok:true});}catch(e){results.push({name,ok:false,error:e.message});}}
+const client=async()=>createClient({config:await getConfig(),diagnostic:new A.Diagnostic('Notion')});
+async function rejects(fn,code){await assert.rejects(fn,e=>e.code===code);}
+await test('默认关闭：导入模块和开关关闭均为零网络请求',async()=>{stores.local.notionConfig.enabled=false;assert.equal(calls.length,0);assert.throws(()=>createClient({config:{enabled:false}}),e=>e.code==='NOTION_OFF');assert.equal(calls.length,0);});
+await test('未授权：在 fetch 之前拒绝',async()=>{permission=false;const c=await client();await rejects(()=>c.resolveTarget(),'NOTION_OFF');assert.equal(calls.length,0);});
+await test('会话令牌缺失：在 fetch 之前拒绝',async()=>{delete stores.session.notionToken;const c=await client();await rejects(()=>c.resolveTarget(),'NOTION_OFF');assert.equal(calls.length,0);});
+await test('保存设置不会联网，默认只保存会话令牌',async()=>{const conf=await getConfig();await saveConfig(conf,token);assert.equal(stores.session.notionToken,token);assert.equal(stores.local.notionToken,undefined);assert.equal(calls.length,0);});
+await test('关闭功能会清理两处令牌并撤销权限',async()=>{stores.local.notionToken=token;await disable();assert.equal((await getConfig()).enabled,false);assert.equal(stores.local.notionToken,undefined);assert.equal(stores.session.notionToken,undefined);assert.equal(permission,false);assert.equal(calls.length,0);});
+await test('页面目标只读检查：仅 GET 官方 API，无 Cookie 与伪造来源',async()=>{await (await client()).resolveTarget();assert.equal(calls.length,1);const r=calls[0];assert.equal(new URL(r.url).origin,'https://api.notion.com');assert.equal(r.options.method,'GET');assert.equal(r.options.credentials,'omit');assert.equal(r.options.redirect,'error');assert.equal(r.options.headers['Notion-Version'],'2025-09-03');assert.deepEqual(Object.keys(r.options.headers).sort(),['Authorization','Content-Type','Notion-Version'].sort());});
+await test('数据库自动选择唯一数据源，使用真实标题字段 ID',async()=>{reset({targetType:'database'});const c=await client();await c.upload(conversation,{});const body=JSON.parse(calls.find(x=>x.options.method==='POST').options.body);assert.equal(body.parent.type,'data_source_id');assert.equal(body.parent.data_source_id,source);assert.ok(body.properties['title-custom']);assert.equal(c.state.pageURL,'https://www.notion.so/'+created.replace(/-/g,''));});
+await test('多个数据源但未指定：停止，不创建页面',async()=>{reset({targetType:'database'});handler=()=>json({object:'database',id:target,data_sources:[{id:source},{id:created}]});const c=await client();await rejects(()=>c.upload(conversation,{}),'NOTION_MULTI');assert.equal(calls.length,1);assert.equal(calls[0].options.method,'GET');});
+await test('指定的数据源不属于目标数据库：拒绝',async()=>{reset({targetType:'database',dataSourceId:created});const c=await client();await rejects(()=>c.resolveTarget(),'NOTION_SCHEMA');assert.equal(calls.length,1);});
+await test('服务器返回其他页面 ID：拒绝创建',async()=>{handler=()=>json({object:'page',id:created});await rejects(()=>(async()=>{await (await client()).upload(conversation,{});})(),'NOTION_SCHEMA');assert.equal(calls.length,1);});
+await test('长对话分批，单批不超过 100，创建页面只调用一次',async()=>{const c=await client(),long=structuredClone(conversation);long.messages[1].blocks[0].text=Array.from({length:230},(_,i)=>'中文段落'+i).join('\n\n');await c.upload(long,{});assert.equal(calls.filter(x=>x.options.method==='POST').length,1);const writes=calls.filter(x=>x.options.method==='PATCH');assert.ok(writes.length>=3);assert.ok(writes.every(x=>JSON.parse(x.options.body).children.length<=100));assert.equal(c.state.confirmedBlocks,c.state.totalBlocks);});
+await test('503 写入不重试，状态标记为不确定',async()=>{const normal=handler;handler=(u,o)=>o.method==='POST'?json({message:token},503):normal(u,o);const c=await client();await rejects(()=>c.upload(conversation,{}),'NOTION_UNCERTAIN');assert.equal(calls.filter(x=>x.options.method==='POST').length,1);assert.equal(c.state.uncertain,true);assert.ok(!JSON.stringify(c.diagnostic.snapshot()).includes(token));});
+await test('传输异常的写入不重试；已创建的页面链接仍可查看',async()=>{const normal=handler;handler=(u,o)=>{if(o.method==='PATCH')throw Error('PRIVATE '+token);return normal(u,o);};const c=await client();await rejects(()=>c.upload(conversation,{}),'NOTION_UNCERTAIN');assert.equal(calls.filter(x=>x.options.method==='PATCH').length,1);assert.equal(c.state.created,true);assert.ok(c.state.pageURL);assert.equal(c.state.confirmedBlocks,0);assert.ok(!JSON.stringify(c.diagnostic.snapshot()).includes(token));});
+await test('429 遵守 Retry-After，重试后不会重复已确认写入',async()=>{const normal=handler;let count=0;const times=[];handler=(u,o)=>{times.push(Date.now());if(!count++)return json({},429,{'retry-after':'1'});return normal(u,o);};await (await client()).resolveTarget();assert.equal(calls.length,2);assert.ok(times[1]-times[0]>=1000);});
+await test('529 等待过长时停止，不提前重试',async()=>{handler=()=>json({},529,{'retry-after':'90'});await rejects(()=>(async()=>{await (await client()).resolveTarget();})(),'NOTION_HTTP');assert.equal(calls.length,1);});
+await test('401 保留状态码，不泄漏服务端正文或令牌',async()=>{handler=()=>json({message:'BODY '+token},401);const c=await client();await rejects(()=>c.resolveTarget(),'NOTION_HTTP');assert.equal(c.diagnostic.snapshot().steps.at(-1).http,401);assert.ok(!JSON.stringify(c.diagnostic.snapshot()).includes(token));});
+await test('目标在客户端创建后改变：零请求并拒绝',async()=>{const c=await client();stores.local.notionConfig.targetId=created;await rejects(()=>c.resolveTarget(),'NOTION_CONFIG');assert.equal(calls.length,0);});
+await test('已取消同步：零请求',async()=>{const ac=new AbortController();ac.abort();const c=createClient({config:await getConfig(),signal:ac.signal});await rejects(()=>c.resolveTarget(),'CANCELLED');assert.equal(calls.length,0);});
+const report={passed:results.filter(r=>r.ok).length,total:results.length,results};console.log(JSON.stringify(report,null,2));fs.writeFileSync(new URL('results/notion-results.json',import.meta.url),JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;

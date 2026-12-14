@@ -1,0 +1,635 @@
+{
+  "passed": 157,
+  "total": 157,
+  "results": [
+    {
+      "name": "第一档路由正确，拒绝不安全地址",
+      "ok": true
+    },
+    {
+      "name": "当前分支回溯：不夹带兄弟分支",
+      "ok": true
+    },
+    {
+      "name": "未知分支、循环、缺失父节点均拒绝",
+      "ok": true
+    },
+    {
+      "name": "唯一分支可在无叶节点字段时识别",
+      "ok": true
+    },
+    {
+      "name": "Claude 当前分支、思考、工具、Artifact",
+      "ok": true
+    },
+    {
+      "name": "ChatGPT 跳过系统与隐藏消息，保留当前分支",
+      "ok": true
+    },
+    {
+      "name": "ChatGPT analysis 与工具结果分类",
+      "ok": true
+    },
+    {
+      "name": "Grok 节点分支及乱序 responses 还原",
+      "ok": true
+    },
+    {
+      "name": "Grok 缺少某条 response 不能冒充完整",
+      "ok": true
+    },
+    {
+      "name": "Gemini 合并靠稳定 ID，不按正文去重",
+      "ok": true
+    },
+    {
+      "name": "请求分发表拒绝跨源与未登记图片",
+      "ok": true
+    },
+    {
+      "name": "Grok POST ID 必须来自已确认分支",
+      "ok": true
+    },
+    {
+      "name": "诊断不记录正文、令牌、URL 或原始错误文本",
+      "ok": true
+    },
+    {
+      "name": "Windows 文件名和中文 Unicode",
+      "ok": true
+    },
+    {
+      "name": "带内部反引号的代码围栏不会提前结束",
+      "ok": true
+    },
+    {
+      "name": "Markdown 标题、粗体、嵌套列表、引用、表格",
+      "ok": true
+    },
+    {
+      "name": "代码内容不被 Markdown 解释",
+      "ok": true
+    },
+    {
+      "name": "LaTeX 原文完整保留到 MD 与 TXT",
+      "ok": true
+    },
+    {
+      "name": "本地 KaTeX 生成 MathML，错误公式回退原文",
+      "ok": true
+    },
+    {
+      "name": "恶意 HTML、危险链接与外部图片不生成可执行资源",
+      "ok": true
+    },
+    {
+      "name": "SVG data URL 不允许内嵌，HTTPS 链接仍可保留",
+      "ok": true
+    },
+    {
+      "name": "勾选和开关只影响导出投影，不改原对话",
+      "ok": true
+    },
+    {
+      "name": "关闭角色标注后 MD 不输出角色标题",
+      "ok": true
+    },
+    {
+      "name": "图片替换跳过代码示例，失败链接保留标注",
+      "ok": true
+    },
+    {
+      "name": "DOM 转换保留代码语言、表格及 TeX，去除按钮文字",
+      "ok": true
+    },
+    {
+      "name": "长对话统一结构：2000 条无静默裁剪",
+      "ok": true
+    },
+    {
+      "name": "Grok 不用 lastResponseId 猜当前分支，也不接受缺失父链",
+      "ok": true
+    },
+    {
+      "name": "页面只显示非叶节点时，不把历史片段当成完整分支",
+      "ok": true
+    },
+    {
+      "name": "ChatGPT 发给工具的代码按工具块分类",
+      "ok": true
+    },
+    {
+      "name": "DOM 代码中的多个空行不被压缩",
+      "ok": true
+    },
+    {
+      "name": "隐藏祖先中的旧分支不进入 DOM 候选",
+      "ok": true
+    },
+    {
+      "name": "图片替换支持引用式图片，并跳过缩进代码和反斜线公式",
+      "ok": true
+    },
+    {
+      "name": "没有图片地址时不调用网络模块",
+      "ok": true
+    },
+    {
+      "name": "诊断仅保留扩展文件行列，不泄漏错误消息与其他脚本路径",
+      "ok": true
+    },
+    {
+      "name": "KaTeX 不允许公式发起外部图片或 HTML 注入",
+      "ok": true
+    },
+    {
+      "name": "原型已有额外字段时不调用 KaTeX，公式保留原文且不触发 getter",
+      "ok": true
+    },
+    {
+      "name": "第二、三档路由识别与普通 Google/GitHub 拒绝",
+      "ok": true
+    },
+    {
+      "name": "完整站点的首页可识别平台但不自动视为对话",
+      "ok": true
+    },
+    {
+      "name": "DeepSeek 合成片段、当前分支与数字父 ID",
+      "ok": true
+    },
+    {
+      "name": "Qwen history mapping 不带入重新生成的旧分支",
+      "ok": true
+    },
+    {
+      "name": "Qwen 数组 parentId=null 根节点不被误判缺失",
+      "ok": true
+    },
+    {
+      "name": "Qwen mapping 数字父 ID 与真实零号根消息保留",
+      "ok": true
+    },
+    {
+      "name": "元宝 speeches 合成消息与文本字段",
+      "ok": true
+    },
+    {
+      "name": "Perplexity entries 中字符串答案和 JSON 包裹答案",
+      "ok": true
+    },
+    {
+      "name": "Copilot 合成消息和未知角色拒绝",
+      "ok": true
+    },
+    {
+      "name": "通用树根 id=0 为真实消息时不遗漏",
+      "ok": true
+    },
+    {
+      "name": "deepseek：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "kimi：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "qwen：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "doubao：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "yuanbao：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "perplexity：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "copilot：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "poe：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "aistudio：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "notebooklm：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "googleai：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "github：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "m365：合成 DOM 候选、角色、消息顺序",
+      "ok": true
+    },
+    {
+      "name": "新增请求分发表仅对匹配平台构造预期地址与方法",
+      "ok": true
+    },
+    {
+      "name": "ZIP 使用 UTF-8、CRC32 正确且拒绝路径穿越",
+      "ok": true
+    },
+    {
+      "name": "Notion 目标 ID 规范化；拒绝任意域名和伪造目标",
+      "ok": true
+    },
+    {
+      "name": "Notion 长文本保留全部字符，单段不过 2000，批次不过 100",
+      "ok": true
+    },
+    {
+      "name": "Notion 保留粗体、列表、表格、代码和公式",
+      "ok": true
+    },
+    {
+      "name": "Notion 不上传 base64 图片、不可执行危险协议",
+      "ok": true
+    },
+    {
+      "name": "复现旧根节点规则：真实形态的 V4 占位根触发 BAD_BRANCH",
+      "ok": true
+    },
+    {
+      "name": "修复根节点：100 条分支完整，用户50/Claude50，旧分支不混入",
+      "ok": true
+    },
+    {
+      "name": "根节点兼容：V4 占位、全零、null、空字符串",
+      "ok": true
+    },
+    {
+      "name": "普通缺失父节点仍拒绝，不按时间或数组顺序补齐",
+      "ok": true
+    },
+    {
+      "name": "分支父字段缺失给出独立错误",
+      "ok": true
+    },
+    {
+      "name": "树重复 ID 和循环分别拒绝",
+      "ok": true
+    },
+    {
+      "name": "has_more / truncated 标记强制视为可能不完整",
+      "ok": true
+    },
+    {
+      "name": "空消息不静默丢弃，保留位置和缺失提醒",
+      "ok": true
+    },
+    {
+      "name": "API 思考摘要单列，关闭思考不删正文",
+      "ok": true
+    },
+    {
+      "name": "附件图片采用返回的实际链接，不虚构下载接口",
+      "ok": true
+    },
+    {
+      "name": "不把对话当前模型误当每条历史消息的模型",
+      "ok": true
+    },
+    {
+      "name": "诊断新增结构数据仅保留白名单数值/布尔，不含正文或ID",
+      "ok": true
+    },
+    {
+      "name": "默认角色、平台名、模型和自定义标签",
+      "ok": true
+    },
+    {
+      "name": "信息头含本地时间/时区/消息数；部分内容标记写入 MD/TXT",
+      "ok": true
+    },
+    {
+      "name": "关闭角色标签及自定义文字不会改变 JSON 角色",
+      "ok": true
+    },
+    {
+      "name": "稳定 ID 保留重复问题，不做正文 Set 去重",
+      "ok": true
+    },
+    {
+      "name": "虚拟窗口缺交集时不冒称连通，后续桥接可验证",
+      "ok": true
+    },
+    {
+      "name": "无 ID 只合并唯一相邻重叠；始终不能证明完整",
+      "ok": true
+    },
+    {
+      "name": "无 ID 的重复文本歧义拒绝硬拼",
+      "ok": true
+    },
+    {
+      "name": "同 ID 内容在读取中变化时触发不完整标志",
+      "ok": true
+    },
+    {
+      "name": "DOM 共享样式容器不吞掉用户消息，嵌套正文不重复",
+      "ok": true
+    },
+    {
+      "name": "DOM 折叠摘要的任意文字不混正文，也不按第一行内容误删",
+      "ok": true
+    },
+    {
+      "name": "DOM thinking 数据块归类，用户相同文字仍是正文",
+      "ok": true
+    },
+    {
+      "name": "DOM 工具展开控件不误归为思考摘要",
+      "ok": true
+    },
+    {
+      "name": "DOM 100 条虚拟列表从底部逐屏补全、重复问句保留",
+      "ok": true
+    },
+    {
+      "name": "DOM 无 ID 的40条虚拟列表按唯一窗口重叠补全，仍标未知",
+      "ok": true
+    },
+    {
+      "name": "Markdown / Word文档节点明确分隔思考摘要与其后的正文",
+      "ok": true
+    },
+    {
+      "name": "DOM 缓存达到容量限制时明确拒绝，不静默截断",
+      "ok": true
+    },
+    {
+      "name": "DOM 无总数即使触顶触底也仍需不完整确认",
+      "ok": true
+    },
+    {
+      "name": "DOM 自动补读达到上限保留消息并明确警告",
+      "ok": true
+    },
+    {
+      "name": "DOM 取消中止，不把取消写成成功读取",
+      "ok": true
+    },
+    {
+      "name": "正常 Claude UUID 对话路径、参数和片段均可识别",
+      "ok": true
+    },
+    {
+      "name": "源码页不作为对话路由，但有仅限支持站点的正常页入口",
+      "ok": true
+    },
+    {
+      "name": "源码恢复不接受嵌套协议、其他域名、用户信息和假站点",
+      "ok": true
+    },
+    {
+      "name": "源码恢复去除粘贴外围空白，不擅自修写 URL 编码路径",
+      "ok": true
+    },
+    {
+      "name": "地址诊断隐藏 ID、参数值、片段和不认识的路径",
+      "ok": true
+    },
+    {
+      "name": "标签页快照还在首页，网页已进入对话：先 PROBE 再放行",
+      "ok": true
+    },
+    {
+      "name": "标签页快照还是旧对话，以网页当前对话为准",
+      "ok": true
+    },
+    {
+      "name": "网址元数据缺失但静态模块有响应时仍可识别",
+      "ok": true
+    },
+    {
+      "name": "源码页零探测零读取，给出独立错误",
+      "ok": true
+    },
+    {
+      "name": "网页确认仍是首页时不导出，不拿静态 composer 当用户消息",
+      "ok": true
+    },
+    {
+      "name": "正在跳转时不读取旧对话或猜 pendingUrl",
+      "ok": true
+    },
+    {
+      "name": "新版界面连到旧版模块时明确版本不一致",
+      "ok": true
+    },
+    {
+      "name": "同源约束仍有效，不接受跨平台模块路由",
+      "ok": true
+    },
+    {
+      "name": "Google 普通搜索与 GitHub 仓库仍零探测",
+      "ok": true
+    },
+    {
+      "name": "模块返回空条数不阻断 API 候选路径",
+      "ok": true
+    },
+    {
+      "name": "预览和打印页面的会话绑定不被实时识别覆盖",
+      "ok": true
+    },
+    {
+      "name": "不接受未通过本地路由复核的模块返回结构",
+      "ok": true
+    },
+    {
+      "name": "只有空网页壳时不会从 composer 生成用户或 AI 消息",
+      "ok": true
+    },
+    {
+      "name": "PDF 阅读版独立于旧偏好：原来勾选思考和工具也默认省略",
+      "ok": true
+    },
+    {
+      "name": "PDF 仅按块类型筛选，去掉后台日志不误删正文关键词或代码",
+      "ok": true
+    },
+    {
+      "name": "PDF 删除仅含过程的空回合；双方消息保持顺序",
+      "ok": true
+    },
+    {
+      "name": "PDF 保留纯图片用户消息及跨域图片占位，不主动补外域图片",
+      "ok": true
+    },
+    {
+      "name": "PDF 独立 Artifact 不是工具日志；Markdown 文档按正文渲染",
+      "ok": true
+    },
+    {
+      "name": "PDF HTML Artifact 只展示源码，绝不作为可执行 HTML 插入",
+      "ok": true
+    },
+    {
+      "name": "PDF 正文代码、表格、链接、引用和本地公式渲染保留",
+      "ok": true
+    },
+    {
+      "name": "PDF 只处理被选中的消息；全不选不会偷偷恢复全选",
+      "ok": true
+    },
+    {
+      "name": "PDF 全是过程时明确报错，不产出空白“成功”文件",
+      "ok": true
+    },
+    {
+      "name": "PDF 自定义模式严格遵循两个独立开关，仍可保留完整过程",
+      "ok": true
+    },
+    {
+      "name": "PDF 未知或空 profile 安全回到阅读版",
+      "ok": true
+    },
+    {
+      "name": "PDF 筛选与排版不修改原记录、选中集合和通用偏好",
+      "ok": true
+    },
+    {
+      "name": "PDF 后的 MD/JSON 仍能保留思考和工具，没有永久删掉过程",
+      "ok": true
+    },
+    {
+      "name": "PDF 信息头统计实际排入的消息，保留本地时间和逐消息模型",
+      "ok": true
+    },
+    {
+      "name": "PDF 角色标签可定制或关闭，不改变原始 role 字段",
+      "ok": true
+    },
+    {
+      "name": "PDF 不把正常省略过程当读取缺失；已有缺失提醒仍保留",
+      "ok": true
+    },
+    {
+      "name": "PDF 阅读版无隐藏日志残留、无空消息占位和思考标题",
+      "ok": true
+    },
+    {
+      "name": "PDF 过滤适用于任意平台，不将 Claude 名称写死在导出器",
+      "ok": true
+    },
+    {
+      "name": "Cowork 三类明确入口及两个 ID 前缀，不泛化所有页面",
+      "ok": true
+    },
+    {
+      "name": "Cowork 拒绝首页、缺ID、设置页、额外子路径和异常编码",
+      "ok": true
+    },
+    {
+      "name": "Cowork HTTPS/确切域名/无凭据/无自定义端口边界保留",
+      "ok": true
+    },
+    {
+      "name": "源码页提供 Cowork 正常入口，但不放行源码页读取",
+      "ok": true
+    },
+    {
+      "name": "普通chat与源码标记的UUID-v8分别选取正确读取器",
+      "ok": true
+    },
+    {
+      "name": "Cowork 不能误调用普通聊天接口，即使人为清掉domOnly",
+      "ok": true
+    },
+    {
+      "name": "不同任务/同ID不同会话类型都不视为同一来源",
+      "ok": true
+    },
+    {
+      "name": "诊断显示cowork-conversation但不含ID、网址、未知字段",
+      "ok": true
+    },
+    {
+      "name": "Cowork 两种组件角色/多个正文块只算一条消息",
+      "ok": true
+    },
+    {
+      "name": "Cowork 共享Claude样式外层不会吞掉用户消息",
+      "ok": true
+    },
+    {
+      "name": "Cowork 作者标签可认角色但不会重复混入正文",
+      "ok": true
+    },
+    {
+      "name": "Cowork aria作者标签有效，不按正文中的“用户/Claude”猜角色",
+      "ok": true
+    },
+    {
+      "name": "Cowork 侧栏、文件预览、隐藏模板和工具内Markdown不混作消息",
+      "ok": true
+    },
+    {
+      "name": "Cowork 摘要、工具调用、返回结果分类；用户相同句子保留",
+      "ok": true
+    },
+    {
+      "name": "Cowork 独立工具消息在PDF阅读版无空角色/日志残留",
+      "ok": true
+    },
+    {
+      "name": "Cowork 独立Artifact展开控件不误当思考删去",
+      "ok": true
+    },
+    {
+      "name": "Cowork 代码/表格/公式/中文顺序保留，代码不执行",
+      "ok": true
+    },
+    {
+      "name": "Cowork ID共用时不按错误身份去重，保留两条相同提问",
+      "ok": true
+    },
+    {
+      "name": "Cowork 100条虚拟列表补齐双方与末尾，event ID不按正文去重",
+      "ok": true
+    },
+    {
+      "name": "Cowork 未给总数时触顶触底仍要求不完整确认",
+      "ok": true
+    },
+    {
+      "name": "Cowork 未归类正文区域明确告警，不冒充完整",
+      "ok": true
+    },
+    {
+      "name": "Cowork 预算耗尽保留已读并报告partial，不静默截断",
+      "ok": true
+    },
+    {
+      "name": "Cowork 无消息报专门COWORK_NO_DOM，不再误报UNSUPPORTED",
+      "ok": true
+    },
+    {
+      "name": "Cowork 取消/源任务改变立即停止，普通chat不得误调此模块",
+      "ok": true
+    },
+    {
+      "name": "Cowork 快照的结构诊断不会包含正文、标题和消息ID",
+      "ok": true
+    }
+  ],
+  "pageErrors": []
+}

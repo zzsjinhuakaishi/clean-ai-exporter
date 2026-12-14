@@ -1,0 +1,15 @@
+{
+  "recordedForVersion": "0.4.4",
+  "baseline": "0.4.3",
+  "runtimeChanged": [
+    "content.js",
+    "manifest.json",
+    "preview.html",
+    "popup.html",
+    "extractors/claude-cowork.js",
+    "extractors/claude.js",
+    "lib/core.js"
+  ],
+  "manifestExceptVersionIdentical": true,
+  "allOtherRuntimeFilesByteIdentical": true
+}

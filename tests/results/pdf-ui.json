@@ -1,0 +1,119 @@
+{
+  "passed": 27,
+  "total": 27,
+  "results": [
+    {
+      "name": "一键 PDF：升级旧偏好后自动阅读版，无需先改设置",
+      "ok": true
+    },
+    {
+      "name": "一键 PDF：用户、模型标签、完整正文、图片占位和 Artifact 均保留",
+      "ok": true
+    },
+    {
+      "name": "一键 PDF：代码、表格、链接、公式为真实排版节点",
+      "ok": true
+    },
+    {
+      "name": "一键页改为自定义后可恢复全部过程，且没有重新读取网站",
+      "ok": true
+    },
+    {
+      "name": "阅读/自定义反复切换不会消耗或永久修改原始数据",
+      "ok": true
+    },
+    {
+      "name": "一键 PDF 全流程没有意外请求或未处理异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "预览 PDF 同样默认阅读版，不依赖通用思考/工具勾选",
+      "ok": true
+    },
+    {
+      "name": "打印返回后普通预览未被删改，六条勾选与工具原文仍在",
+      "ok": true
+    },
+    {
+      "name": "PDF 后再导出 JSON/MD 仍可保存过程；只有 PDF 默认变化",
+      "ok": true
+    },
+    {
+      "name": "预览 PDF 严格使用所选两条，不恢复全选或打印未选正文",
+      "ok": true
+    },
+    {
+      "name": "Ctrl+P 准备正文副本；打印媒体隐藏原始详细预览",
+      "ok": true
+    },
+    {
+      "name": "自定义 PDF 精确遵守两个开关：留思考、去工具",
+      "ok": true
+    },
+    {
+      "name": "阅读 PDF 沿用深色/字号/关闭角色设置，不强制改外观",
+      "ok": true
+    },
+    {
+      "name": "预览路径无未处理异常及主动外连",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "只有思考/日志时明确报无正文，不静默打印空白文件",
+      "ok": true
+    },
+    {
+      "name": "无正文状态仍可选择自定义并恢复过程导出",
+      "ok": true
+    },
+    {
+      "name": "print.html 残缺自动读取不等于批准打印",
+      "ok": true
+    },
+    {
+      "name": "print.html 取消后 Ctrl+P 仅得到确认提示，不绕过残缺拦截",
+      "ok": true
+    },
+    {
+      "name": "print.html 批准后仍保留真实读取6条的警告，正文统计4条",
+      "ok": true
+    },
+    {
+      "name": "print.html 残缺确认无未处理异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "preview.html 残缺自动读取不等于批准打印",
+      "ok": true
+    },
+    {
+      "name": "preview.html 取消后 Ctrl+P 仅得到确认提示，不绕过残缺拦截",
+      "ok": true
+    },
+    {
+      "name": "preview.html 批准后仍保留真实读取6条的警告，正文统计4条",
+      "ok": true
+    },
+    {
+      "name": "preview.html 残缺确认无未处理异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "设置页旧偏好迁移默认为 PDF 阅读版，通用选项仍为开启",
+      "ok": true
+    },
+    {
+      "name": "设置页独立保存 PDF 模式，没有申请 Notion 或发送请求",
+      "ok": true
+    },
+    {
+      "name": "恢复默认值回到阅读 PDF，保留角色默认开启",
+      "ok": true
+    }
+  ],
+  "method": "实际源码的合成浏览器页面；未执行 Chrome 系统打印或真实网站请求"
+}

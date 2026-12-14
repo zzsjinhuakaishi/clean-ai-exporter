@@ -1,0 +1,361 @@
+{
+  "manifest_version": 3,
+  "name": "净导出 · AI 对话",
+  "version": "0.5.0",
+  "description": "一键导出 AI 对话为 Markdown、PDF 或 Word。可选消息、复制全文、生成长图。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "净导出 · AI 对话",
+    "default_icon": {
+      "16": "ui/icons/mark-16.png",
+      "32": "ui/icons/mark-32.png",
+      "48": "ui/icons/mark-48.png",
+      "128": "ui/icons/mark-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "lib/history.js",
+        "extractors/claude.js",
+        "extractors/claude-cowork.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/chatgpt.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/gemini.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://grok.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/grok.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/deepseek.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://kimi.com/*",
+        "https://www.kimi.com/*",
+        "https://kimi.ai/*",
+        "https://www.kimi.ai/*",
+        "https://kimi.moonshot.cn/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/kimi.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://chat.qwen.ai/*",
+        "https://www.qianwen.com/*",
+        "https://tongyi.aliyun.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/qwen.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://www.doubao.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/doubao.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://yuanbao.tencent.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/yuanbao.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://www.perplexity.ai/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/perplexity.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://copilot.microsoft.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/copilot.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://poe.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/poe.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://aistudio.google.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/aistudio.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://notebooklm.google.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/notebooklm.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search?*",
+        "https://google.com/search?*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/googleai.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED",
+      "include_globs": [
+        "https://www.google.com/search?udm=50",
+        "https://www.google.com/search?udm=50&*",
+        "https://www.google.com/search?*&udm=50",
+        "https://www.google.com/search?*&udm=50&*",
+        "https://google.com/search?udm=50",
+        "https://google.com/search?udm=50&*",
+        "https://google.com/search?*&udm=50",
+        "https://google.com/search?*&udm=50&*"
+      ]
+    },
+    {
+      "matches": [
+        "https://github.com/copilot*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/github.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://m365.cloud.microsoft/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/markdown.js",
+        "lib/network.js",
+        "lib/images.js",
+        "lib/dom.js",
+        "lib/extractor-utils.js",
+        "extractors/m365.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'none'; connect-src https://api.notion.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "optional_host_permissions": [
+    "https://api.notion.com/*"
+  ],
+  "options_page": "options.html",
+  "icons": {
+    "16": "ui/icons/mark-16.png",
+    "32": "ui/icons/mark-32.png",
+    "48": "ui/icons/mark-48.png",
+    "128": "ui/icons/mark-128.png"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "name": "Claude 根修复贯通 HTTP200→解析→规范化：100条，无 DOM 回退",
+      "ok": true
+    },
+    {
+      "name": "非占位根的缺失父 ID 仍失败，兜底3条触发显式确认",
+      "ok": true
+    },
+    {
+      "name": "truncated 响应不会被完整 API 路径的 HTTP200掩盖",
+      "ok": true
+    },
+    {
+      "name": "PDF 执行页可按需读取，而未知扩展页面仍拒绝",
+      "ok": true
+    },
+    {
+      "name": "读取前切换对话时拒绝，零网络请求",
+      "ok": true
+    },
+    {
+      "name": "空消息在完整调用链中保留100条并提示无法确认完整",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "recordedForVersion": "0.4.4",
+  "passed": 66,
+  "total": 66,
+  "results": [
+    {
+      "file": "content.js",
+      "ok": true
+    },
+    {
+      "file": "exporters/docx.js",
+      "ok": true
+    },
+    {
+      "file": "exporters/pdf.mjs",
+      "ok": true
+    },
+    {
+      "file": "exporters/png.mjs",
+      "ok": true
+    },
+    {
+      "file": "exporters/serialize.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/aistudio.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/chatgpt.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/claude-cowork.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/claude.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/copilot.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/deepseek.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/doubao.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/gemini.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/github.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/googleai.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/grok.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/kimi.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/m365.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/notebooklm.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/perplexity.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/poe.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/qwen.js",
+      "ok": true
+    },
+    {
+      "file": "extractors/yuanbao.js",
+      "ok": true
+    },
+    {
+      "file": "lib/core.js",
+      "ok": true
+    },
+    {
+      "file": "lib/document-nodes.js",
+      "ok": true
+    },
+    {
+      "file": "lib/dom.js",
+      "ok": true
+    },
+    {
+      "file": "lib/extractor-utils.js",
+      "ok": true
+    },
+    {
+      "file": "lib/history.js",
+      "ok": true
+    },
+    {
+      "file": "lib/images.js",
+      "ok": true
+    },
+    {
+      "file": "lib/markdown.js",
+      "ok": true
+    },
+    {
+      "file": "lib/network.js",
+      "ok": true
+    },
+    {
+      "file": "lib/zip.js",
+      "ok": true
+    },
+    {
+      "file": "sync/blocks.mjs",
+      "ok": true
+    },
+    {
+      "file": "sync/config.mjs",
+      "ok": true
+    },
+    {
+      "file": "sync/notion-api.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/activation-tests.cjs",
+      "ok": true
+    },
+    {
+      "file": "tests/audit.py",
+      "ok": true
+    },
+    {
+      "file": "tests/browser_harness.py",
+      "ok": true
+    },
+    {
+      "file": "tests/claude-api-tests.cjs",
+      "ok": true
+    },
+    {
+      "file": "tests/cowork_benchmark.py",
+      "ok": true
+    },
+    {
+      "file": "tests/cowork_ui_regression.py",
+      "ok": true
+    },
+    {
+      "file": "tests/demo.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/extended.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/node-tests.cjs",
+      "ok": true
+    },
+    {
+      "file": "tests/notion-tests.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/offline.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/pdf-fixture.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/pdf_ui_regression.py",
+      "ok": true
+    },
+    {
+      "file": "tests/regression-v040.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/regression-v041.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/regression-v042.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/regression-v043.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/regression-v044.mjs",
+      "ok": true
+    },
+    {
+      "file": "tests/source-integration.cjs",
+      "ok": true
+    },
+    {
+      "file": "tests/source_ui_regression.py",
+      "ok": true
+    },
+    {
+      "file": "tests/ui_regression.py",
+      "ok": true
+    },
+    {
+      "file": "ui/common.js",
+      "ok": true
+    },
+    {
+      "file": "ui/notion.mjs",
+      "ok": true
+    },
+    {
+      "file": "ui/options.mjs",
+      "ok": true
+    },
+    {
+      "file": "ui/pdf-document.mjs",
+      "ok": true
+    },
+    {
+      "file": "ui/popup.js",
+      "ok": true
+    },
+    {
+      "file": "ui/preview.mjs",
+      "ok": true
+    },
+    {
+      "file": "ui/print.mjs",
+      "ok": true
+    },
+    {
+      "file": "ui/render.mjs",
+      "ok": true
+    },
+    {
+      "file": "ui/source.js",
+      "ok": true
+    },
+    {
+      "file": "vendor/katex.mjs",
+      "ok": true
+    }
+  ]
+}

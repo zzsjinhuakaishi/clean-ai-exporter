@@ -1,0 +1,72 @@
+/* 本地选项页。示例纸张的主题不影响设置控件。 */
+.prefs{font-size:14px;color:var(--ink);background:var(--bg)}
+.prefs-bar,.pref-toggle,.prefs-footer,.prefs #notion>summary,.sample-menu,.pdf-select{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.prefs-bar{position:sticky;top:0;z-index:1;justify-content:flex-start;min-height:68px;background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(24px,calc((100% - 1056px)/2))}
+.prefs-bar .brand{font-size:18px;gap:10px}
+.prefs-divider{width:1px;height:18px;background:var(--line);margin:0 4px}
+.prefs-bar h1,.prefs h2,.pref-heading{font-size:16px;line-height:1.5;font-weight:650;margin:0}
+.prefs-bar h1{font-weight:550}
+.prefs-status{margin-left:auto;font-size:12px;color:var(--accent)}
+.prefs-status.error{color:var(--danger)}
+.prefs button{font-size:13px;padding:7px 12px}
+.prefs-grid{max-width:1104px;margin:auto;padding:30px 24px 64px;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:32px;align-items:start}
+.prefs-card,.sample-paper{margin:0;min-inline-size:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0;box-shadow:0 2px 4px #192f2b03}
+.prefs-group{margin:0 26px;padding:22px 0}
+.prefs-group+.prefs-group,.prefs #notion .prefs-group{border-top:1px solid var(--line)}
+.prefs-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.prefs-pair label,.prefs .field-label{display:block;min-width:0;font-size:13px;color:var(--muted)}
+.prefs .field-label{margin:18px 0 0}
+.prefs :is(input:not([type=checkbox]),select){display:block;width:100%;min-width:0;height:41px;border:1px solid var(--line);background:var(--panel);border-radius:9px;color:var(--ink);font-size:14px;padding:6px 10px;margin-top:6px}
+.prefs input::placeholder{color:var(--muted)}
+.prefs .prefs-hint{font-size:12px;line-height:1.75;color:var(--muted);margin:10px 0 0}
+.pref-toggle,.pdf-select{cursor:pointer;min-height:28px;margin-top:12px}
+.pref-row .pref-toggle{margin:0}
+.pdf-select select{max-width:68%;width:220px;margin:0}
+.pref-toggle input{margin:0;appearance:none;flex:none;width:38px;height:22px;background:#9aa9a4;border-radius:14px;cursor:pointer;transition:background .12s}
+.pref-toggle input::before{display:block;content:"";margin:3px;width:16px;height:16px;background:white;border-radius:50%;box-shadow:0 1px 3px #192f2b40;transition:transform .12s}
+.pref-toggle input:checked{background:var(--accent)}
+.pref-toggle input:checked::before{transform:translateX(16px)}
+.prefs-footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:14px 26px;flex-wrap:wrap;gap:6px}
+.prefs-footer span{margin-right:auto}
+.prefs-footer button{border:0;background:transparent;color:var(--accent);padding:6px}
+.prefs #notion{margin-top:16px;scroll-margin-top:90px}
+.prefs #notion>summary{list-style:none;cursor:pointer;padding:20px 26px}
+.prefs #notion>summary:after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 3px}
+.prefs #notion[open]>summary:after{transform:rotate(225deg);margin:3px 4px 0}
+#notion-badge{margin-left:auto;color:var(--muted);font-size:12px}
+.notion-controls p{font-size:13px;margin-bottom:12px}
+.prefs .notion-controls .settings-actions{gap:8px;margin:20px 0 12px}
+.prefs-demo{position:sticky;top:96px}
+.sample-menu{margin:0 0 12px}
+.sample-menu [role=group]{display:flex;border-radius:10px;background:var(--line);padding:3px}
+.sample-menu button{border:none;background:transparent;color:var(--muted);border-radius:8px;padding:5px 12px}
+.sample-menu button[aria-pressed=true]{background:var(--panel);color:var(--accent);font-weight:650;box-shadow:0 1px 4px #192f2b12}
+.sample-paper{position:relative;overflow-wrap:anywhere;padding:30px 32px;color:var(--ink);background:var(--panel);box-shadow:0 12px 34px #183e3309,0 3px 6px #183e3305}
+.sample-paper[data-theme=dark]{--ink:#ebf1ee;--panel:#1d2c28;--muted:#adbbb6;--line:#394b45;--accent:#98dec4;--accent-soft:#283f37;border-color:var(--line);color-scheme:dark}
+.sample-kicker,.sample-meta{font-size:12px;color:var(--muted)}
+.sample-kicker{color:var(--accent);font-weight:650;letter-spacing:.06em}
+.sample-paper h3{font-size:24px;line-height:1.4;margin:8px 0}
+.sample-meta{margin-bottom:20px}
+.sample-turn{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.sample-turn strong{color:var(--accent);font-size:13px}
+#sample-user{color:var(--muted)}
+.sample-turn p{line-height:1.8;margin:8px 0 0;font-size:var(--body-size)}
+.sample-process{background:var(--accent-soft);padding:7px 10px;margin:8px 0;font-size:12px;color:var(--accent);border-radius:6px}
+@media(max-width:900px){
+  .prefs-grid{gap:18px;padding:20px 16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .prefs-group{margin:0 18px}.prefs-footer,.prefs #notion>summary,.sample-paper{padding:16px}
+}
+@media(max-width:700px){
+  .prefs-grid{display:flex;flex-direction:column;align-items:stretch;max-width:560px}
+  .prefs-bar{padding:10px 16px;flex-wrap:wrap;gap:8px}.prefs-demo{position:static}
+  .prefs-bar .brand{font-size:16px}.prefs-divider,.prefs-bar .brand strong{display:none}
+  .prefs-status{max-width:40%}.prefs-pair{gap:8px}.prefs .prefs-bar button{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.pref-toggle input,.pref-toggle input::before{transition:none}}
+@media(forced-colors:active){.pref-toggle input{appearance:auto}.pref-toggle input::before{display:none}}
+.sample-paper.font-14{--body-size:14px}
+.sample-paper.font-16{--body-size:16px}
+.sample-paper.font-18{--body-size:18px}
+.sample-paper.font-20{--body-size:20px}
+.sample-paper.font-22{--body-size:22px}
+.sample-paper.font-24{--body-size:24px}

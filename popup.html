@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>净导出</title>
+<link rel="icon" href="ui/icons/mark-32.png"><link rel="stylesheet" href="ui/style.css"><script src="lib/core.js" defer></script><script src="lib/markdown.js" defer></script><script src="lib/images.js" defer></script><script src="exporters/serialize.js" defer></script><script src="lib/zip.js" defer></script><script src="lib/document-nodes.js" defer></script><script src="exporters/docx.js" defer></script><script src="ui/common.js" defer></script><script src="ui/source.js" defer></script><script src="ui/popup.js" defer></script></head>
+
+<body class="popup-page"><main class="popup-main">
+<header class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>净导出</h1><span class="version">0.5.0</span>
+<div class="head-end"><button id="retry-source" class="icon-button" aria-label="重新识别当前页" title="重新识别当前页" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg></button><button id="open-settings" class="icon-button" aria-label="导出设置" title="导出设置" ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M9 3 9.7 2h4.6l.7 2.5 2 .9 2.4-1 2.3 4-1.9 1.7v3.8l1.9 1.7-2.3 4-2.4-1-2 .9-.7 2.5H9.7L9 19.5l-2-.9-2.4 1-2.3-4 1.9-1.7v-3.8L2.3 8.4l2.3-4 2.4 1 2-.9z"/></svg></button></div></header>
+<section class="site-card" aria-label="当前对话">
+<div class="site-line"><span id="platform">正在识别</span><span id="surface" hidden>Cowork</span></div>
+<h2 id="title"></h2><p id="info"></p>
+</section>
+<div class="popup-status"><p id="status" role="status" class="status" aria-live="polite"></p><button id="cancel-read" class="text-button danger" hidden>取消</button></div>
+<button id="open-normal" class="wide primary" hidden>打开正常对话页</button>
+<div id="retry-wrap" hidden><button id="retry-big" class="wide primary">重新识别当前页</button></div>
+<div id="ready-actions">
+<div class="section-head"><h2>一键导出</h2><span id="scope">全部消息</span></div>
+<div class="quick-grid">
+<button id="quick-md" disabled><span class="tile-icon md"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="5" width="21" height="14" rx="2.2"/><path d="M5 15V9l3 3.5L11 9v6m6-6v6m-2.5-2.5L17 15l2.5-2.5"/></svg></span>导出 Markdown</button>
+<button id="quick-pdf" disabled><span class="tile-icon pdf"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V4a2 2 0 0 1 2-2h7l5 5v2M14 2v5h5M5 18v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2M3 16v-6h2a1.7 1.7 0 1 1 0 3.4H3m7 2.6v-6h1.5c3.6 0 3.6 6 0 6zm7 0v-6h4m-4 3h3"/></svg></span>导出 PDF</button>
+<button id="quick-word" disabled><span class="tile-icon word"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2M14 2v5h5M3 10l2 7 2.5-6L10 17l2-7m3 1h4m-4 3h4m-4 3h4"/></svg></span>导出 Word</button>
+<button id="quick-copy" disabled><span class="tile-icon copy"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.8A1.8 1.8 0 0 0 13.7 3H5a2 2 0 0 0-2 2v8.7a1.8 1.8 0 0 0 1.8 1.8H5"/></svg></span>复制全文</button>
+
+</div>
+<button id="open-preview" class="preview-link" disabled><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q6 4.8 12 4.8T22 12Q18 19.2 12 19.2T2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg><strong>打开导出预览</strong><span>挑选消息 · 调整排版</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<footer class="popup-footer"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>本地导出</span><button id="copy-diagnostic" class="text-button">复制诊断信息</button>
+<details id="more-actions"><summary>更多<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><button id="open-demo">离线演示</button><button id="open-tests">离线自检</button></div></details>
+</footer>
+</main><dialog id="copy-dialog" aria-label="手动复制"><h2>手动复制</h2><p>已选中全文，按 Ctrl+C 复制。</p><textarea id="copy-text" readonly aria-label="待复制的文本"></textarea><button id="close-copy">关闭</button></dialog>
+</body></html>

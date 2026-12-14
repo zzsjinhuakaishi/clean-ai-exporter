@@ -1,0 +1,431 @@
+{
+  "passed": 106,
+  "total": 106,
+  "results": [
+    {
+      "name": "Manifest V3、版本 0.4.3",
+      "ok": true
+    },
+    {
+      "name": "显式权限仅 storage / activeTab",
+      "ok": true
+    },
+    {
+      "name": "Notion 是唯一可选主机权限",
+      "ok": true
+    },
+    {
+      "name": "无常驻主机权限、后台、外部消息、公开资源或远程更新配置",
+      "ok": true
+    },
+    {
+      "name": "完整站点只限需求所列 AI 域名；Google/GitHub 另行收窄",
+      "ok": true
+    },
+    {
+      "name": "内容脚本分成 17 个独立平台组",
+      "ok": true
+    },
+    {
+      "name": "全部内容脚本仅顶层、隔离环境、document_idle",
+      "ok": true
+    },
+    {
+      "name": "所有内容脚本文件存在且无远程地址",
+      "ok": true
+    },
+    {
+      "name": "各组只加载本平台 extractor；Claude 单独增加 Cowork 适配器",
+      "ok": true
+    },
+    {
+      "name": "Google 静态组合匹配接受 50、拒绝 500/普通搜索/错误路径（规则模拟）",
+      "ok": true
+    },
+    {
+      "name": "Google 运行时再次核对 pathname 与 udm",
+      "ok": true
+    },
+    {
+      "name": "popup 与 options 文件存在",
+      "ok": true
+    },
+    {
+      "name": "扩展级 CSP 仅允许 Notion 连接，不允许远程脚本/eval/inline",
+      "ok": true
+    },
+    {
+      "name": "CSP 禁止字体、对象、iframe；图像仅本地/data/blob",
+      "ok": true
+    },
+    {
+      "name": "notion.html：脚本/样式均为现有本地文件",
+      "ok": true
+    },
+    {
+      "name": "notion.html：无内联脚本或事件处理器",
+      "ok": true
+    },
+    {
+      "name": "notion.html：页面级连接限制正确",
+      "ok": true
+    },
+    {
+      "name": "options.html：脚本/样式均为现有本地文件",
+      "ok": true
+    },
+    {
+      "name": "options.html：无内联脚本或事件处理器",
+      "ok": true
+    },
+    {
+      "name": "options.html：页面级连接限制正确",
+      "ok": true
+    },
+    {
+      "name": "popup.html：脚本/样式均为现有本地文件",
+      "ok": true
+    },
+    {
+      "name": "popup.html：无内联脚本或事件处理器",
+      "ok": true
+    },
+    {
+      "name": "popup.html：页面级连接限制正确",
+      "ok": true
+    },
+    {
+      "name": "preview.html：脚本/样式均为现有本地文件",
+      "ok": true
+    },
+    {
+      "name": "preview.html：无内联脚本或事件处理器",
+      "ok": true
+    },
+    {
+      "name": "preview.html：页面级连接限制正确",
+      "ok": true
+    },
+    {
+      "name": "print.html：脚本/样式均为现有本地文件",
+      "ok": true
+    },
+    {
+      "name": "print.html：无内联脚本或事件处理器",
+      "ok": true
+    },
+    {
+      "name": "print.html：页面级连接限制正确",
+      "ok": true
+    },
+    {
+      "name": "tests/offline.html：脚本/样式均为现有本地文件",
+      "ok": true
+    },
+    {
+      "name": "tests/offline.html：无内联脚本或事件处理器",
+      "ok": true
+    },
+    {
+      "name": "tests/offline.html：页面级连接限制正确",
+      "ok": true
+    },
+    {
+      "name": "原创运行代码正好两个 fetch 出口",
+      "ok": true,
+      "detail": "lib/network.js:61, sync/notion-api.mjs:50"
+    },
+    {
+      "name": "无 XHR、WebSocket、EventSource",
+      "ok": true
+    },
+    {
+      "name": "无 sendBeacon",
+      "ok": true
+    },
+    {
+      "name": "无 eval 或 Function 动态编译",
+      "ok": true
+    },
+    {
+      "name": "无 cookies API、请求拦截或 scripting API",
+      "ok": true
+    },
+    {
+      "name": "无主环境 postMessage 桥",
+      "ok": true
+    },
+    {
+      "name": "无远程代码导入",
+      "ok": true
+    },
+    {
+      "name": "原创运行代码不写 innerHTML / outerHTML",
+      "ok": true
+    },
+    {
+      "name": "没有 chrome.storage.sync",
+      "ok": true
+    },
+    {
+      "name": "AI 页 token 只通过统一工具读取 userToken/value 和 token",
+      "ok": true
+    },
+    {
+      "name": "Cookie 调用只指定 lastActiveOrg",
+      "ok": true
+    },
+    {
+      "name": "AI 出口显式同源、拒绝跳转、无缓存",
+      "ok": true
+    },
+    {
+      "name": "图片 URL 必须来自本次收集白名单",
+      "ok": true
+    },
+    {
+      "name": "Grok 响应 ID 必须来自确认分支白名单",
+      "ok": true
+    },
+    {
+      "name": "Notion 出口在每次请求前重读授权设置",
+      "ok": true
+    },
+    {
+      "name": "Notion 网络模块仅在独立页确认处理器中动态导入",
+      "ok": true
+    },
+    {
+      "name": "可选权限 request 仅在设置页点击处理器",
+      "ok": true
+    },
+    {
+      "name": "Notion 默认关闭且默认会话令牌",
+      "ok": true
+    },
+    {
+      "name": "令牌存储设为 TRUSTED_CONTEXTS",
+      "ok": true
+    },
+    {
+      "name": "关闭 Notion 先关设置，再清除令牌和撤销权限",
+      "ok": true
+    },
+    {
+      "name": "Notion 写入不确定有独立处理且不无限重试",
+      "ok": true
+    },
+    {
+      "name": "正文跨页只用内存票据，不放 URL 或 storage",
+      "ok": true
+    },
+    {
+      "name": "Word 生成真正 OOXML ZIP，有文档、样式、编号部件",
+      "ok": true
+    },
+    {
+      "name": "PNG 使用本地 canvas 和 ZIP 分段，不调用截图服务",
+      "ok": true
+    },
+    {
+      "name": "没有打包任何字体",
+      "ok": true
+    },
+    {
+      "name": "KaTeX 同名 fetch 是解析器而非裸网络调用",
+      "ok": true
+    },
+    {
+      "name": "KaTeX 沿用第一批已披露副本，哈希一致",
+      "ok": true
+    },
+    {
+      "name": "KaTeX 许可证存在",
+      "ok": true
+    },
+    {
+      "name": "README 披露旧 KaTeX 及应用层缓解边界",
+      "ok": true
+    },
+    {
+      "name": "README 列出两个真实 fetch 文件及网络清单",
+      "ok": true
+    },
+    {
+      "name": "Claude 同时识别两个精确占位根",
+      "ok": true
+    },
+    {
+      "name": "历史合并仅加入 Claude 内容脚本组",
+      "ok": true
+    },
+    {
+      "name": "DOM 补读包含上/下扫描、预算与取消检查",
+      "ok": true
+    },
+    {
+      "name": "历史合并不按正文 Set 去重，并检查窗口连通",
+      "ok": true
+    },
+    {
+      "name": "完整性确认包含明确条数和取消/继续",
+      "ok": true
+    },
+    {
+      "name": "三个导出入口都先做完整性确认",
+      "ok": true
+    },
+    {
+      "name": "默认角色启用、标签可配置、统一 JSON role 不改",
+      "ok": true
+    },
+    {
+      "name": "文本/Word/Notion 均使用本地时间与导出条数",
+      "ok": true
+    },
+    {
+      "name": "弹窗四个一键按钮齐全，PDF 使用专用执行页",
+      "ok": true
+    },
+    {
+      "name": "PDF 专用执行页受精确 sender 路径约束",
+      "ok": true
+    },
+    {
+      "name": "普通角色设置保存不复用 Notion 授权按钮",
+      "ok": true
+    },
+    {
+      "name": "结构诊断限制字段类型且不保存整棵树",
+      "ok": true
+    },
+    {
+      "name": "路由协议仍只允许 HTTPS，view-source 独立处理",
+      "ok": true
+    },
+    {
+      "name": "弹窗先请求实时 PROBE，不再按标签页路径直接提前否决",
+      "ok": true
+    },
+    {
+      "name": "只有当前选定标签页，未扫描其他标签页",
+      "ok": true
+    },
+    {
+      "name": "每次一键导出前重新识别当前源页面",
+      "ok": true
+    },
+    {
+      "name": "源码页恢复只在用户点击后新开精确支持的对话",
+      "ok": true
+    },
+    {
+      "name": "PROBE 等待有时间和次数上限",
+      "ok": true
+    },
+    {
+      "name": "新旧模块通过显式版本字段校验",
+      "ok": true
+    },
+    {
+      "name": "DOM 预检失败不阻断正常对话的接口",
+      "ok": true
+    },
+    {
+      "name": "地址诊断只记录固定类别，无对话ID或参数值",
+      "ok": true
+    },
+    {
+      "name": "预览和打印仍绑定被选定的对话，不随来源切换串话",
+      "ok": true
+    },
+    {
+      "name": "没有把用户上传的网页源码打包进扩展",
+      "ok": true
+    },
+    {
+      "name": "PDF 默认独立 reading，旧工具/思考偏好不能覆盖",
+      "ok": true
+    },
+    {
+      "name": "两个 PDF 入口共用纯筛选器与共用排版器",
+      "ok": true
+    },
+    {
+      "name": "PDF 分类过滤 thought/tool，不删除 Artifact 或图片",
+      "ok": true
+    },
+    {
+      "name": "PDF 没有可打印正文时明确报错，不返回空白成功",
+      "ok": true
+    },
+    {
+      "name": "PDF 设置同时出现在设置、预览和执行页",
+      "ok": true
+    },
+    {
+      "name": "PDF 快捷键不能绕过不完整确认，未确认只生成提示",
+      "ok": true
+    },
+    {
+      "name": "打印预览副本独立，不移除普通预览数据",
+      "ok": true
+    },
+    {
+      "name": "PDF 阅读版 Markdown Artifact 仍用安全 Markdown 遍历器",
+      "ok": true
+    },
+    {
+      "name": "PDF 两个新模块没有网络、存储或凭据读取",
+      "ok": true
+    },
+    {
+      "name": "运行模块与两个可见版本标签一致",
+      "ok": true
+    },
+    {
+      "name": "Cowork 路径不是任意全站路径放行",
+      "ok": true
+    },
+    {
+      "name": "Claude 普通聊天与 Cowork 按 surface 分派",
+      "ok": true
+    },
+    {
+      "name": "Cowork 普通聊天接口在网络出口再次阻止",
+      "ok": true
+    },
+    {
+      "name": "Cowork 模块只有 DOM，无 API、凭据、缓存或联网读取",
+      "ok": true
+    },
+    {
+      "name": "Cowork 调用现有历史扫读，不用单屏快照冒充完整",
+      "ok": true
+    },
+    {
+      "name": "Cowork 未识别消息/身份碰撞是完整性风险",
+      "ok": true
+    },
+    {
+      "name": "Cowork 未识别正文与不支持地址有不同错误",
+      "ok": true
+    },
+    {
+      "name": "Cowork 新消息结构诊断仍只走字段白名单",
+      "ok": true
+    },
+    {
+      "name": "Cowork 不克隆远程图片或改写页面请求",
+      "ok": true
+    },
+    {
+      "name": "交付哈希清单全部一致",
+      "ok": true
+    },
+    {
+      "name": "交付哈希清单覆盖全部文件（不含自身）",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "name": "完整Claude脚本组加载后零网络、零Cookie/站点存储读取",
+      "ok": true
+    },
+    {
+      "name": "首页不误识别成任务会话",
+      "ok": true
+    },
+    {
+      "name": "首页无刷新切Cowork：真实PROBE/Source得到任务DOM读取器",
+      "ok": true
+    },
+    {
+      "name": "PROBE→EXTRACT→真实Cowork DOM→规范化，双方4条顺序保留",
+      "ok": true
+    },
+    {
+      "name": "Cowork全文读取不触碰聊天接口、Cookie、localStorage",
+      "ok": true
+    },
+    {
+      "name": "未知总数保留明确“只取到4条，可能不完整”",
+      "ok": true
+    },
+    {
+      "name": "实际通道诊断含Cowork分类，但无正文/标题/任务或消息ID",
+      "ok": true
+    },
+    {
+      "name": "读取绑定选定任务，改址后立即NAVIGATED",
+      "ok": true
+    },
+    {
+      "name": "弹窗明确显示Cowork/逐屏补读，不误称普通接口优先",
+      "ok": true
+    },
+    {
+      "name": "Cowork一键导出先确认，确认前零下载",
+      "ok": true
+    },
+    {
+      "name": "Cowork取消确认后没有文件落出",
+      "ok": true
+    },
+    {
+      "name": "Cowork一键MD保留完整正文、角色、思考/工具可配置及缺失标注",
+      "ok": true
+    },
+    {
+      "name": "Cowork同一实际读取结果可生成真正DOCX",
+      "ok": true
+    },
+    {
+      "name": "Cowork PDF确认前不触发打印",
+      "ok": true
+    },
+    {
+      "name": "Cowork一键PDF保留v0.4.2阅读版，旧开关不能混入思考/日志",
+      "ok": true
+    },
+    {
+      "name": "Cowork PDF信息头与缺失提醒保留",
+      "ok": true
+    },
+    {
+      "name": "Cowork浏览器集成无未处理JS异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

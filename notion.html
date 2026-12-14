@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://api.notion.com; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>净导出 · 确认 Notion 上传</title><link rel="stylesheet" href="ui/style.css"><script src="lib/core.js" defer></script><script src="lib/markdown.js" defer></script><script src="lib/document-nodes.js" defer></script><script src="ui/common.js" defer></script><script type="module" src="ui/notion.mjs"></script></head>
+<body><main class="notion-page"><h1>Notion 同步</h1><p id="summary">正在检查本地设置…</p><p id="destination" class="muted"></p>
+<p id="notice" class="privacy-note">此操作会把选中消息发送到 Notion，并创建一篇新存档。不会改动原 AI 对话，也不会覆盖已存在的 Notion 页面。</p>
+<div class="settings-actions"><button id="upload" class="primary" disabled>确认上传所选消息</button><button id="cancel" disabled>停止后续请求</button><button id="settings">打开设置</button></div>
+<p id="status" class="status" role="status" aria-live="polite">尚未发出任何 Notion 请求。</p><p id="result"></p><p id="partial" class="small muted"></p>
+<button id="copy-diagnostic">复制诊断信息</button><p class="small muted">写入超时或服务器错误可能已经落库，不会自动重复写入。中途取消不撤销已经确认的内容；请根据下方结果检查目标。</p></main><dialog id="copy-dialog"><h2>手动复制</h2><p>按 Ctrl+A，再按 Ctrl+C。</p><textarea id="copy-text" readonly aria-label="待复制的文本"></textarea><button id="close-copy">关闭</button></dialog></body></html>

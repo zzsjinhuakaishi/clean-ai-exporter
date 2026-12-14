@@ -1,0 +1,290 @@
+{
+  "passed": 71,
+  "total": 71,
+  "results": [
+    {
+      "name": "content.js",
+      "ok": true
+    },
+    {
+      "name": "exporters/docx.js",
+      "ok": true
+    },
+    {
+      "name": "exporters/pdf.mjs",
+      "ok": true
+    },
+    {
+      "name": "exporters/png.mjs",
+      "ok": true
+    },
+    {
+      "name": "exporters/serialize.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/aistudio.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/chatgpt.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/claude-cowork.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/claude.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/copilot.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/deepseek.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/doubao.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/gemini.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/github.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/googleai.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/grok.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/kimi.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/m365.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/notebooklm.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/perplexity.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/poe.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/qwen.js",
+      "ok": true
+    },
+    {
+      "name": "extractors/yuanbao.js",
+      "ok": true
+    },
+    {
+      "name": "lib/core.js",
+      "ok": true
+    },
+    {
+      "name": "lib/document-nodes.js",
+      "ok": true
+    },
+    {
+      "name": "lib/dom.js",
+      "ok": true
+    },
+    {
+      "name": "lib/extractor-utils.js",
+      "ok": true
+    },
+    {
+      "name": "lib/history.js",
+      "ok": true
+    },
+    {
+      "name": "lib/images.js",
+      "ok": true
+    },
+    {
+      "name": "lib/markdown.js",
+      "ok": true
+    },
+    {
+      "name": "lib/network.js",
+      "ok": true
+    },
+    {
+      "name": "lib/zip.js",
+      "ok": true
+    },
+    {
+      "name": "sync/blocks.mjs",
+      "ok": true
+    },
+    {
+      "name": "sync/config.mjs",
+      "ok": true
+    },
+    {
+      "name": "sync/notion-api.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/activation-tests.cjs",
+      "ok": true
+    },
+    {
+      "name": "tests/audit.py",
+      "ok": true
+    },
+    {
+      "name": "tests/browser_harness.py",
+      "ok": true
+    },
+    {
+      "name": "tests/claude-api-tests.cjs",
+      "ok": true
+    },
+    {
+      "name": "tests/cowork_benchmark.py",
+      "ok": true
+    },
+    {
+      "name": "tests/cowork_ui_regression.py",
+      "ok": true
+    },
+    {
+      "name": "tests/demo.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/extended.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/fast_read.py",
+      "ok": true
+    },
+    {
+      "name": "tests/fast_static.py",
+      "ok": true
+    },
+    {
+      "name": "tests/node-tests.cjs",
+      "ok": true
+    },
+    {
+      "name": "tests/notion-tests.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/offline.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/pdf-fixture.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/pdf_ui_regression.py",
+      "ok": true
+    },
+    {
+      "name": "tests/regression-v040.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/regression-v041.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/regression-v042.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/regression-v043.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/regression-v044.mjs",
+      "ok": true
+    },
+    {
+      "name": "tests/source-integration.cjs",
+      "ok": true
+    },
+    {
+      "name": "tests/source_ui_regression.py",
+      "ok": true
+    },
+    {
+      "name": "tests/ui_regression.py",
+      "ok": true
+    },
+    {
+      "name": "tests/ui_v050.py",
+      "ok": true
+    },
+    {
+      "name": "ui/common.js",
+      "ok": true
+    },
+    {
+      "name": "ui/notion.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/options.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/pdf-document.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/popup.js",
+      "ok": true
+    },
+    {
+      "name": "ui/preview.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/print.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/render.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/sample.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/selection.mjs",
+      "ok": true
+    },
+    {
+      "name": "ui/source.js",
+      "ok": true
+    },
+    {
+      "name": "vendor/katex.mjs",
+      "ok": true
+    }
+  ]
+}

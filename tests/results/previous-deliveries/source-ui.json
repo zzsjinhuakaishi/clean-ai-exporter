@@ -1,0 +1,63 @@
+{
+  "passed": 14,
+  "total": 14,
+  "results": [
+    {
+      "name": "旧/new标签元数据不再禁用四个一键按钮",
+      "ok": true
+    },
+    {
+      "name": "快照不一致时仍能直接生成完整MD且不经过预览",
+      "ok": true
+    },
+    {
+      "name": "正常弹窗无未处理脚本错误",
+      "ok": true
+    },
+    {
+      "name": "源码页显示专用提示和打开正常对话按钮且不发送PROBE",
+      "ok": true
+    },
+    {
+      "name": "点击恢复只新开当前支持的HTTPS会话，不携带token查询值",
+      "ok": true
+    },
+    {
+      "name": "源码页恢复无未处理脚本错误",
+      "ok": true
+    },
+    {
+      "name": "旧模块明确报版本不一致，诊断保留两个版本且无正文",
+      "ok": true
+    },
+    {
+      "name": "真实首页仍不能导出",
+      "ok": true
+    },
+    {
+      "name": "首页进对话后重新识别无需刷新，提取绑定新ID",
+      "ok": true
+    },
+    {
+      "name": "每次导出前重核网页地址，不使用弹窗旧ID",
+      "ok": true
+    },
+    {
+      "name": "正在导航只提示等待，不提取旧页面",
+      "ok": true
+    },
+    {
+      "name": "没有脚本是NO_SCRIPT而非不支持地址，三次尝试后停止",
+      "ok": true
+    },
+    {
+      "name": "非匹配Google/GitHub页面零探测：github.com",
+      "ok": true
+    },
+    {
+      "name": "非匹配Google/GitHub页面零探测：www.google.com",
+      "ok": true
+    }
+  ],
+  "method": "合成页面；没有真实扩展安装或登录网站"
+}

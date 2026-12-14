@@ -1,0 +1,19 @@
+{
+  "source": "分别执行已交付 v0.3.0 ZIP 中的原文件和 v0.4.0 修复文件；同一虚构响应，非真实账号响应",
+  "results": [
+    {
+      "version": "0.3.0",
+      "ok": false,
+      "error": "BAD_BRANCH"
+    },
+    {
+      "version": "0.4.0",
+      "ok": true,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "messageCount": 2
+    }
+  ]
+}

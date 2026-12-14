@@ -1,0 +1,56 @@
+{
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "接口仅请求当前 ID，采用 include／same-origin／拒绝重定向",
+      "ok": true
+    },
+    {
+      "name": "HTTP 401 保留状态码但不读取或泄漏响应正文",
+      "ok": true
+    },
+    {
+      "name": "非 JSON 响应按解析失败处理，不泄漏响应文本",
+      "ok": true
+    },
+    {
+      "name": "跨源图片在 fetch 之前拒绝",
+      "ok": true
+    },
+    {
+      "name": "伪装成图片的 HTML 不被内嵌",
+      "ok": true
+    },
+    {
+      "name": "响应体实际超限时拒绝，不能只信 Content-Length",
+      "ok": true
+    },
+    {
+      "name": "已取消的读取在发请求前终止",
+      "ok": true
+    },
+    {
+      "name": "内容脚本加载与 PROBE 不读取对话、不发请求",
+      "ok": true
+    },
+    {
+      "name": "拒绝普通网页、其他扩展、非预览页的运行时消息",
+      "ok": true
+    },
+    {
+      "name": "接口失败自动回退 DOM，诊断包含失败阶段和 HTTP 状态",
+      "ok": true
+    },
+    {
+      "name": "对话 ID 不符时停止，不访问接口或 DOM",
+      "ok": true
+    },
+    {
+      "name": "统一格式不夹带原始 token、内部 DOM 或任意顶层字段",
+      "ok": true
+    }
+  ],
+  "recordedForVersion": "0.4.4",
+  "runDate": "2026-10-08"
+}

@@ -1,0 +1,42 @@
+{
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "name": "旧标签快照为/new，实际页面/chat：Source→PROBE→HTTP200→100条双方消息",
+      "ok": true
+    },
+    {
+      "name": "DOM预检异常不阻断接口，仍取得100条；诊断不输出异常正文",
+      "ok": true
+    },
+    {
+      "name": "源码页先报独立 SOURCE_VIEW，未访问 Claude 接口",
+      "ok": true
+    },
+    {
+      "name": "源码壳与当前地址明确为/home时绝不当成对话",
+      "ok": true
+    },
+    {
+      "name": "读取前版本不符立即拒绝，无网络副作用",
+      "ok": true
+    },
+    {
+      "name": "识别后改了对话，读取必须停止，不串话",
+      "ok": true
+    },
+    {
+      "name": "仍有真正缺失父节点：DOM残缺状态保留，不靠入口修复冒充完整",
+      "ok": true
+    },
+    {
+      "name": "入口和读取诊断均不含网址、ID、正文、标题、Cookie",
+      "ok": true
+    },
+    {
+      "name": "切换对话后不返回旧对话的上次读取诊断",
+      "ok": true
+    }
+  ]
+}

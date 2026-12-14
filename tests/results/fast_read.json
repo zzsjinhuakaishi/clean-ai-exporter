@@ -1,0 +1,97 @@
+{
+  "passed": 14,
+  "results": [
+    {
+      "mode": "whole",
+      "count": 40,
+      "attempts": 0,
+      "waits": 5,
+      "needsConfirmation": false
+    },
+    {
+      "mode": "chat",
+      "count": 40,
+      "attempts": 0,
+      "waits": 5,
+      "needsConfirmation": false
+    },
+    {
+      "mode": "short",
+      "count": 2,
+      "attempts": 0,
+      "waits": 5,
+      "needsConfirmation": true
+    },
+    {
+      "mode": "changed",
+      "count": 40,
+      "attempts": 24,
+      "waits": 25,
+      "needsConfirmation": true
+    },
+    {
+      "mode": "stream",
+      "count": 40,
+      "attempts": 24,
+      "waits": 25,
+      "needsConfirmation": true
+    },
+    {
+      "mode": "cancel",
+      "code": "CANCELLED"
+    },
+    {
+      "mode": "switch",
+      "code": "NAVIGATED"
+    },
+    {
+      "mode": "virtual",
+      "count": 100,
+      "attempts": 26,
+      "waits": 25,
+      "needsConfirmation": false
+    },
+    {
+      "mode": "noTotal",
+      "count": 100,
+      "attempts": 26,
+      "waits": 25,
+      "needsConfirmation": true
+    },
+    {
+      "mode": "fallback",
+      "count": 100,
+      "attempts": 43,
+      "waits": 42,
+      "needsConfirmation": false
+    },
+    {
+      "mode": "edit",
+      "count": 100,
+      "attempts": 72,
+      "waits": 71,
+      "needsConfirmation": true
+    },
+    {
+      "mode": "gap",
+      "count": 100,
+      "attempts": 42,
+      "waits": 41,
+      "needsConfirmation": false
+    },
+    {
+      "mode": "pending",
+      "count": 100,
+      "attempts": 71,
+      "waits": 70,
+      "needsConfirmation": true
+    },
+    {
+      "mode": "lazy",
+      "count": 100,
+      "attempts": 42,
+      "waits": 41,
+      "needsConfirmation": false
+    }
+  ]
+}

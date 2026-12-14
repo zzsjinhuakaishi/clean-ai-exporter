@@ -1,0 +1,154 @@
+{
+  "fixtureMessages": 100,
+  "timing": "正式默认值：步间180ms，边界每轮650ms，稳定5轮；没有加速计时器",
+  "measurement": {
+    "version": "0.5.0",
+    "elapsedMs": 10392,
+    "scrollCalls": 32,
+    "parseCalls": 100,
+    "messages": 100,
+    "userCount": 50,
+    "assistantCount": 50,
+    "messageSHA256": "3ec15fa49c9d77fddbf98912228c18981ac0fd3f1b39a5aec188ba5b9d57d5e7",
+    "completeness": {
+      "status": "verified",
+      "expectedCount": 100
+    },
+    "networkCalls": 0,
+    "scrollRestored": true,
+    "pageErrors": [],
+    "metrics": [
+      {
+        "semanticRows": 6,
+        "unclassifiedRows": 0,
+        "recognizedUsers": 3,
+        "recognizedAssistants": 3,
+        "roleByLabel": 0,
+        "idCollisions": 0
+      },
+      {
+        "semanticRows": 10,
+        "unclassifiedRows": 0,
+        "recognizedUsers": 5,
+        "recognizedAssistants": 5,
+        "roleByLabel": 0,
+        "idCollisions": 0
+      },
+      {
+        "semanticRows": 6,
+        "unclassifiedRows": 0,
+        "recognizedUsers": 3,
+        "recognizedAssistants": 3,
+        "roleByLabel": 0,
+        "idCollisions": 0
+      },
+      {
+        "elapsedMs": 10388,
+        "upSteps": 25,
+        "downSteps": 5,
+        "shortcutTried": true,
+        "shortcutUsed": true,
+        "shortcutFallback": false
+      },
+      {
+        "snapshots": 32,
+        "uniqueMessages": 100,
+        "anonymousMessages": 0,
+        "unmergedSnapshots": 0,
+        "topStable": true,
+        "bottomStable": true,
+        "connected": true,
+        "declaredTotal": 100,
+        "contiguousPositions": true,
+        "userCount": 50,
+        "assistantCount": 50
+      },
+      {
+        "parsedMessages": 100,
+        "memoHits": 192,
+        "memoEvictions": 0,
+        "memoPeakBytes": 139220
+      }
+    ]
+  },
+  "baseline": {
+    "version": "0.4.4",
+    "elapsedMs": 15610,
+    "scrollCalls": 60,
+    "parseCalls": 100,
+    "messages": 100,
+    "userCount": 50,
+    "assistantCount": 50,
+    "messageSHA256": "3ec15fa49c9d77fddbf98912228c18981ac0fd3f1b39a5aec188ba5b9d57d5e7",
+    "completeness": {
+      "status": "verified",
+      "expectedCount": 100
+    },
+    "networkCalls": 0,
+    "scrollRestored": true,
+    "pageErrors": [],
+    "metrics": [
+      {
+        "semanticRows": 6,
+        "unclassifiedRows": 0,
+        "recognizedUsers": 3,
+        "recognizedAssistants": 3,
+        "roleByLabel": 0,
+        "idCollisions": 0
+      },
+      {
+        "semanticRows": 8,
+        "unclassifiedRows": 0,
+        "recognizedUsers": 4,
+        "recognizedAssistants": 4,
+        "roleByLabel": 0,
+        "idCollisions": 0
+      },
+      {
+        "semanticRows": 10,
+        "unclassifiedRows": 0,
+        "recognizedUsers": 5,
+        "recognizedAssistants": 5,
+        "roleByLabel": 0,
+        "idCollisions": 0
+      },
+      {
+        "semanticRows": 6,
+        "unclassifiedRows": 0,
+        "recognizedUsers": 3,
+        "recognizedAssistants": 3,
+        "roleByLabel": 0,
+        "idCollisions": 0
+      },
+      {
+        "elapsedMs": 15605,
+        "upSteps": 53,
+        "downSteps": 5,
+        "shortcutTried": true,
+        "shortcutUsed": true,
+        "shortcutFallback": false
+      },
+      {
+        "snapshots": 60,
+        "uniqueMessages": 100,
+        "anonymousMessages": 0,
+        "unmergedSnapshots": 0,
+        "topStable": true,
+        "bottomStable": true,
+        "connected": true,
+        "declaredTotal": 100,
+        "contiguousPositions": true,
+        "userCount": 50,
+        "assistantCount": 50
+      },
+      {
+        "parsedMessages": 100,
+        "memoHits": 470,
+        "memoEvictions": 0,
+        "memoPeakBytes": 139220
+      }
+    ]
+  },
+  "sameMessages": true,
+  "savedPercent": 33.4
+}
